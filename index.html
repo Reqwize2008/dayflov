@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DayFlow — планировщик задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>DayFlow</h1>
+    <p class="subtitle" id="today"></p>
+
+    <form id="form">
+      <input id="text" type="text" placeholder="Что нужно сделать?" maxlength="100" autocomplete="off">
+      <button type="submit">Добавить</button>
+    </form>
+    <p id="error" class="error" hidden></p>
+
+    <div class="filters">
+      <button data-filter="all">Все</button>
+      <button data-filter="active">Активные</button>
+      <button data-filter="done">Готовые</button>
+    </div>
+
+    <ul id="list"></ul>
+    <p id="empty" class="empty">Здесь пока пусто</p>
+    <p id="counter" class="counter"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
