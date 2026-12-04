@@ -2,31 +2,78 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DayFlow — планировщик задач</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <h1>DayFlow</h1>
-    <p class="subtitle" id="today"></p>
+  <div class="app">
+    <button id="themeBtn" class="secondary-btn theme-btn">Светлая тема</button>
 
-    <form id="form">
-      <input id="text" type="text" placeholder="Что нужно сделать?" maxlength="100" autocomplete="off">
-      <button type="submit">Добавить</button>
-    </form>
-    <p id="error" class="error" hidden></p>
+    <header class="app-header">
+      <div>
+        <h1>DayFlow</h1>
+        <p>Планируйте день, не забывайте дедлайны</p>
+      </div>
+      <div class="progress-card">
+        <span>Прогресс</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="progressText">0 из 0 задач</span>
+      </div>
+    </header>
 
-    <div class="filters">
-      <button data-filter="all">Все</button>
-      <button data-filter="active">Активные</button>
-      <button data-filter="done">Готовые</button>
-    </div>
+    <section class="add-task">
+      <form id="taskForm">
+        <input type="text" id="taskInput" placeholder="Что нужно сделать?">
+        <input type="datetime-local" id="taskDate" title="Дедлайн">
+        <select id="taskPriority" title="Приоритет">
+          <option value="low">Низкий</option>
+          <option value="medium" selected>Средний</option>
+          <option value="high">Высокий</option>
+        </select>
+        <button type="submit">Добавить</button>
+      </form>
+      <p id="formError" class="form-error"></p>
+    </section>
 
-    <ul id="list"></ul>
-    <p id="empty" class="empty">Здесь пока пусто</p>
-    <p id="counter" class="counter"></p>
-  </main>
+    <section class="controls">
+      <input type="search" id="searchInput" placeholder="Поиск задач...">
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="active">Активные</button>
+        <button class="filter-btn" data-filter="done">Готовые</button>
+      </div>
+
+      <select id="sortSelect" title="Сортировка">
+        <option value="new">Сначала новые</option>
+        <option value="deadline">По дедлайну</option>
+        <option value="priority">По приоритету</option>
+      </select>
+    </section>
+
+    <section class="task-stats">
+      <span id="taskCounter">0 задач</span>
+      <button id="clearDone" class="secondary-btn">Очистить готовые</button>
+    </section>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <p id="emptyMessage" class="empty-message">
+      Задач пока нет. Добавьте первую задачу!
+    </p>
+
+    <section class="data-actions">
+      <button id="exportBtn" class="secondary-btn">Экспорт JSON</button>
+      <label class="import-label">
+        Импорт JSON
+        <input type="file" id="importInput" accept=".json" hidden>
+      </label>
+    </section>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
