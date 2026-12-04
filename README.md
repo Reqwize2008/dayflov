@@ -56,7 +56,7 @@ DayFlow подходит тем, кому нужен простой список
 ## Как запустить
 
 1. Репозиторий:
- https://github.com/Reqwize2008/dayflov.git
+ https://github.com/Reqwize2008/dayflov/
 
 2. Откройте файл `index.html` в браузере. Установка, сборка и сервер не нужны.
 
